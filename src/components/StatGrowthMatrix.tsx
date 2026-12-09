@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ERAS, EraId } from '../data/feEras';
+import { GrowthMechanicPanel } from './GrowthMechanicPanel';
 
 interface StatCrossEraInsight {
   id: string;
@@ -351,6 +352,9 @@ export const StatGrowthMatrix: React.FC<StatGrowthMatrixProps> = ({
           </table>
         </div>
       </div>
+
+      {/* Growth & Level-Up Guarantee + Promotion Mechanics */}
+      <GrowthMechanicPanel selectedEra={selectedEra} onSelectEra={onSelectEra} />
     </section>
   );
 };
