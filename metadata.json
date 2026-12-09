@@ -1,0 +1,6 @@
+{
+  "name": "火纹战棋公式研究所",
+  "description": "火焰纹章系列（GBA、觉醒/if、风花雪月、Engage、万紫千红/万缕千丝）历代战棋战斗公式交互演算、养成属性权重分析与世代战术机制图鉴。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
