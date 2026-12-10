@@ -324,19 +324,25 @@ export function calculateCombat(
   // Crit & Dodge
   let attackerCritStat = 0;
   let defenderDodgeStat = defender.lck;
+  let critExpr = '';
 
   if (eraId === 'gba') {
     attackerCritStat = attacker.wpnCrit + Math.floor(effDex / 2);
+    defenderDodgeStat = defender.lck;
+    critExpr = `必杀(武${attacker.wpnCrit} + 技${effDex}÷2) = ${attackerCritStat} ｜ 必避(幸${defender.lck}) = ${defenderDodgeStat}`;
   } else if (eraId === '3ds') {
     attackerCritStat = attacker.wpnCrit + Math.max(0, Math.floor((effDex - 4) / 2));
     defenderDodgeStat = Math.floor(defender.lck / 2);
+    critExpr = `必杀(武${attacker.wpnCrit} + (${formatStatPart(attacker.dex, '技')}-4)÷2) = ${attackerCritStat} ｜ 必避(幸${defender.lck}÷2) = ${defenderDodgeStat}`;
   } else if (eraId === 'three_houses' || eraId === 'fortunes_weave') {
     attackerCritStat = attacker.wpnCrit + Math.floor((effDex + effLck) / 2);
     defenderDodgeStat = defender.lck;
+    critExpr = `必杀(武${attacker.wpnCrit} + (${formatStatPart(attacker.dex, '技')}+${formatStatPart(attacker.lck, '幸')})÷2) = ${attackerCritStat} ｜ 必避(幸${defender.lck}) = ${defenderDodgeStat}`;
   } else {
     // Engage
     attackerCritStat = attacker.wpnCrit + Math.floor(effDex / 2);
     defenderDodgeStat = defender.lck + defender.wpnAvoid;
+    critExpr = `必杀(武${attacker.wpnCrit} + ${formatStatPart(attacker.dex, '技')}÷2) = ${attackerCritStat} ｜ 必避(幸${defender.lck}+武避${defender.wpnAvoid}) = ${defenderDodgeStat}`;
   }
 
   const displayCrit = Math.max(0, Math.min(100, attackerCritStat - defenderDodgeStat));
@@ -344,7 +350,7 @@ export function calculateCombat(
 
   formulaTrace.push({
     label: '必杀 / 必避',
-    expression: `必杀 ${attackerCritStat} - 必避 ${defenderDodgeStat}`,
+    expression: critExpr,
     result: `${displayCrit}%（暴击 ${singleHitDamage * critMultiplier} 伤害）`,
   });
 
